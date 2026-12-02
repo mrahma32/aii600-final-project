@@ -4,7 +4,7 @@ subtitle: "Dulles weather and the 4 p.m. decision"
 author:
   - "Maheen Azad"
   - "Mohammed Rahman"
-date: "December 9, 2026"
+date: "December 2, 2026"
 date-format: long
 format:
   revealjs:
@@ -129,3 +129,4 @@ This simplified regret score assigns zero to correct actions. It omits the cost 
 
 Source: analysis.ipynb, the decision-loss formula and value-of-perfect-information explanation; fig/decision_scores.csv. AI disclosure: ChatGPT/Codex helped prepare the analysis, slide wording, and Quarto presentation. Team members are responsible for reviewing and explaining the work.
 :::
+

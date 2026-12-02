@@ -1,26 +1,131 @@
 ---
-title: "Project title"
+title: "When should GMU salt?"
+subtitle: "Dulles weather and the 4 p.m. decision"
+author:
+  - "Maheen Azad"
+  - "Mohammed Rahman"
+date: "December 9, 2026"
+date-format: long
 format:
   revealjs:
+    theme: default
+    css: presentation.css
     embed-resources: true
     self-contained-math: true
-    slide-number: true
+    slide-number: c/t
     width: 1280
     height: 720
+    margin: 0.05
+    center: false
+    transition: none
+    controls: false
+    progress: false
+    navigation-mode: linear
+    title-slide-attributes:
+      data-background-color: "#153d35"
 ---
 
 ## Action
 
-What should be done. Replace this sentence.
+<div class="lead">A campus trial before truck dispatch</div>
+
+Compare the 4 p.m. forecast with campus pavement readings.
+
+<div class="rule">Dispatch rule: warning chance <strong>&gt; Cw / (Cm + Cw)</strong></div>
+
+<div class="example">
+<strong>Illustrative case</strong><br>
+4°F below freezing gives a Dulles cutoff of <strong>28°F</strong>.<br>
+A missed night costs 5 times unnecessary salt: act above <strong>16.7%</strong>.
+</div>
+
+<div class="source-line">Warning window: 6 p.m.–8 a.m. Eastern. The margin and costs are assumptions. Campus measurements must check the temperature mapping.</div>
+
+::: {.notes}
+### Talk (40 seconds)
+
+We recommend a campus trial before the model controls truck dispatch. At four p.m., we use earlier nights and the season to forecast tonight's Dulles low. The professor asked for a margin below thirty-two degrees. We tested margins of two, four, and six degrees, with three cost ratios. This talk uses four degrees and five to one as an example, not a chosen campus policy. The formula gives a sixteen-point-seven percent action threshold. Actual pavement readings could change our temperature mapping and recommendation.
+
+### For questions
+
+Cw means the cost of salting unnecessarily. Cm means the cost of a missed warning night. We use the strict greater-than rule, with either action equally costly at the threshold. Historical data availability at four p.m. still needs checking.
+
+Sources: professor feedback in issue #1, https://github.com/mrahma32/aii600-final-project/issues/1 ; analysis.ipynb, section "When should the crew send the trucks?".
+:::
 
 ## Reason
 
-Why, in the decision maker's units. The held-out score in `analysis.ipynb` has to agree with this slide.
+<div class="lead">Fewer missed warnings, more unnecessary salt</div>
+
+<table class="results">
+<thead><tr><th>Rule</th><th>Missed<br>nights</th><th>Salted for<br>nothing</th><th>Penalty<br>units</th></tr></thead>
+<tbody>
+<tr><td>Wait to see ice</td><td>104</td><td>0</td><td>520</td></tr>
+<tr class="forecast"><td>Afternoon forecast</td><td>10</td><td>153</td><td>203</td></tr>
+</tbody>
+</table>
+
+<div class="calculation">Score = <strong>5 × missed nights + unnecessary salt nights</strong></div>
+
+<div class="source-line">Same 1,093 test nights, 2022–2024. Dulles cutoff 28°F, cost ratio 5:1. One penalty unit equals the assumed cost of one unnecessary salting night. Source: analysis.ipynb and fig/decision_scores.csv.</div>
+
+::: {.notes}
+### Talk (45 seconds)
+
+We trained on two thousand through twenty eighteen. We used twenty nineteen through twenty twenty-one errors to estimate uncertainty, then scored one thousand ninety-three later nights. The waiting rule misses all one hundred four airport-warning nights before the crew can react. Our forecast misses ten, but it also calls for salt unnecessarily on one hundred fifty-three nights. At the assumed five-to-one cost ratio, the scores are five hundred twenty and two hundred three. Lower is better. These are comparison units, not measured dollars or campus ice outcomes. The forecast beats waiting in all nine assumed cases.
+
+### For questions
+
+The regression uses the two previous overnight lows and a seasonal pattern. It does not use tonight's measurements. The archive ends during 2025, so 2024 is the last complete year. Waiting is the professor's stylized baseline, not observed GMU behavior. The crew can still react later.
+
+Source: https://github.com/mrahma32/aii600-final-project/blob/main/fig/decision_scores.csv , rows margin_F=4, Cm_over_Cw=5; analysis.ipynb for the split.
+:::
 
 ## Risk
 
-The main risk of the action: a probability or a cost, not the held-out score.
+<div class="lead">Standing down still leaves a warning risk</div>
+
+<div class="risk-pair">
+<div><div class="metric">1.2%</div><div class="metric-label">Warning nights when<br>the rule said to wait</div><div class="denominator">10 of 846 stand-down nights</div></div>
+<div><div class="metric">61.9%</div><div class="metric-label">Unnecessary salt among<br>the rule's dispatches</div><div class="denominator">153 of 247 dispatch nights</div></div>
+</div>
+
+<div class="caution">Cold-weather uncertainty is a weakness: the 90% temperature range covered only <strong>80.4%</strong> of November–March test nights.</div>
+
+<div class="source-line">28°F cutoff, cost ratio 5:1. The two action risks use all test seasons. Outcomes are airport-temperature warnings. Actual campus ice and salt effectiveness remain unmeasured.</div>
+
+::: {.notes}
+### Talk (45 seconds)
+
+The risk depends on the action. In this example, the rule stands down on eight hundred forty-six nights. Ten of them still cross the airport warning cutoff, about one-point-two percent. Among two hundred forty-seven dispatch nights, one hundred fifty-three do not cross the cutoff, about sixty-two percent. These are observed test frequencies across all seasons, not guarantees for a winter forecast. Our ninety-percent temperature range covers only eighty-point-four percent of cold-season nights. That weak uncertainty estimate and the unmeasured campus margin are why we recommend validation first.
+
+### For questions
+
+Neither probability is a measured chance of campus ice. We did not observe lot wetness, actual truck dispatches, treatment effectiveness, injuries, or real costs. The small stand-down risk over all seasons does not establish the same risk during winter.
+
+Sources: fig/decision_scores.csv gives 1,093 test nights, 247 dispatches, 10 misses and 153 unnecessary dispatches. Computations: 10/(1093-247), 153/247. Cold-season interval coverage: analysis.ipynb and fig/result_summary.json.
+:::
 
 ## Value
 
-What it is worth to be less wrong, in the units of the loss.
+<div class="lead">Better information could reduce the remaining cost</div>
+
+<div class="value-line"><span class="metric">203</span><span class="value-unit">penalty units remain<br>in this illustrative case</span></div>
+
+<div class="value-explanation">A perfect forecast would remove all 203 units.<br>This is the <strong>maximum possible gain</strong> in our simple score.</div>
+
+<div class="marginal">Avoiding one missed night saves <strong>5 units</strong>.<br>Avoiding one unnecessary salt night saves <strong>1 unit</strong>.</div>
+
+<div class="source-line">Per 1,093 test nights, cutoff 28°F and cost ratio 5:1. Real improvements may save less. Campus pavement readings can help check the margin and cold-weather reliability.</div>
+
+::: {.notes}
+### Talk (40 seconds)
+
+The remaining score is two hundred three units: ten missed nights times five, plus one hundred fifty-three unnecessary salting nights. A perfect forecast would remove all of that penalty. This is a ceiling, not a promised saving. Each missed warning we avoid is worth five units in this example. Each unnecessary salt night we avoid is worth one. Campus pavement readings would help check whether the airport cutoff is meaningful. We would revise the rule if local temperatures, actual costs, or cold-weather errors show that these assumptions fail.
+
+### For questions
+
+This simplified regret score assigns zero to correct actions. It omits the cost of correct treatment and does not establish a full operating budget. The 203-unit ceiling applies only to the stated test sample and assumed loss. We have no measured dollar equivalent.
+
+Source: analysis.ipynb, the decision-loss formula and value-of-perfect-information explanation; fig/decision_scores.csv. AI disclosure: ChatGPT/Codex helped prepare the analysis, slide wording, and Quarto presentation. Team members are responsible for reviewing and explaining the work.
+:::

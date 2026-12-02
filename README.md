@@ -93,3 +93,9 @@ The hourly archive ends partway through 2025, so the last full year we test is 2
 - `.github/pull_request_template.md`. The form a pull request opens with.
 - `fig/`. Plots saved from the notebook, including `fig/layers.png`.
 - `data/README.md`. The source, the file names, and the commands that publish or download the data.
+
+## Final presentation
+
+Open `presentation.html` in a browser and use the arrow keys to move between the five slides. Press `S` for speaker notes. The notes separate the three-minute talk from extra explanations for questions. Edit `presentation.qmd` and `presentation.css`, then run `quarto render presentation.qmd` and commit the source, style file, and rendered HTML together.
+
+The slides use the 4°F margin and 5:1 cost ratio only as an illustrative case. The proposed action is a campus trial before the model controls truck dispatch; the team must review that recommendation. `fig/presentation_metrics.json` and the notebook show the action-risk calculations used in the slides. ChatGPT/Codex helped prepare the slides and speaking notes. Both teammates remain responsible for understanding the work. The full final repository checklist still needs team review.

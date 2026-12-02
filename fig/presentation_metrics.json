@@ -1,0 +1,14 @@
+{
+  "margin_F": 4,
+  "Dulles_cutoff_F": 28,
+  "Cm_over_Cw": 5,
+  "dispatch_threshold": 0.16666666666666666,
+  "test_nights": 1093,
+  "dispatch_nights": 247,
+  "stand_down_nights": 846,
+  "missed_warning_nights": 10,
+  "unnecessary_dispatch_nights": 153,
+  "warning_rate_given_stand_down": 0.01182033096926714,
+  "unnecessary_rate_given_dispatch": 0.6194331983805668,
+  "remaining_penalty_units": 203
+}

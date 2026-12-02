@@ -1,0 +1,38 @@
+.reveal { font-family: Arial, "Segoe UI", sans-serif; color: #25313a; }
+.reveal h1, .reveal h2, .reveal h3 { font-family: Arial, "Segoe UI", sans-serif; text-transform: none; }
+.reveal h2 { color: #1e7869; font-size: 50px; border-bottom: 2px solid #dfe7e3; padding-bottom: 14px; margin-bottom: 24px; }
+#title-slide h1 { color: #1e7869; font-size: 68px; line-height: 1.15; }
+#title-slide .quarto-title-author-name { font-size: 30px; color: #56616a; }
+#action, #reason, #risk, #value { text-align: left; }
+.visual-lead { font-size: 34px; line-height: 1.3; margin: 20px 0 30px; }
+.focus-number { font-size: 80px; font-weight: 700; color: #1e7869; line-height: 1.05; }
+.action-numbers { display: flex; gap: 90px; margin: 24px 0 25px; }
+.action-numbers > div { flex: 1; }
+.number-label { font-size: 25px; line-height: 1.3; margin-top: 12px; color: #56616a; }
+.action-decision { font-size: 29px; line-height: 1.35; margin: 26px 0; }
+.action-assumptions { border-top: 1px solid #ccd8d2; padding-top: 10px; }
+.action-assumptions p { font-size: 25px; line-height: 1.35; margin: 15px 0; }
+#reason > h2 { margin-bottom: 18px; }
+#reason .reason-intro { font-size: 26px; line-height: 1.3; margin-bottom: 18px; }
+#reason .reason-evidence { display: grid; grid-template-columns: 59% 39%; gap: 2%; align-items: start; }
+#reason .reason-evidence h3 { font: 600 28px Arial, sans-serif; margin: 0 0 8px; }
+#reason .penalty-chart { display: block; width: 100%; height: auto; margin: 0; }
+#reason .reason-counts table { font: 24px/1.3 Arial, sans-serif; width: 100%; margin-top: 35px; }
+#reason .reason-counts th { font-size: 23px; padding: 10px; border-bottom: 2px solid #afb6bc; }
+#reason .reason-counts td { padding: 15px 10px; border-bottom: 1px solid #d6dce0; }
+#reason .reason-counts td:first-child { width: 56%; }
+#reason .reason-counts td:not(:first-child) { text-align: center; }
+#reason .reason-formula { font-size: 25px; line-height: 1.3; margin-top: 15px; }
+#reason .reason-takeaway { font-size: 27px; line-height: 1.3; margin-top: 22px; }
+#reason .reason-takeaway strong { color: #1e7869; }
+#reason .reason-source { font-size: 20px; line-height: 1.3; color: #56616a; margin-top: 20px; }
+.risk-visual { display: grid; grid-template-columns: 66% 31%; gap: 3%; align-items: center; margin: 5px 0 20px; }
+.coverage-chart { display: block; width: 100%; height: auto; }
+.risk-explanation { font-size: 28px; line-height: 1.4; }
+.risk-explanation strong { color: #1e7869; font-size: 36px; }
+.risk-limit { font-size: 28px; line-height: 1.4; padding-top: 22px; border-top: 1px solid #ccd8d2; }
+.small-source { font-size: 20px; line-height: 1.3; color: #56616a; margin-top: 24px; }
+.value-result { font-size: 29px; line-height: 1.5; padding-bottom: 25px; margin-bottom: 10px; }
+.value-result strong { color: #1e7869; }
+.value-next { display: grid; grid-template-columns: 30% 66%; gap: 4%; font-size: 28px; line-height: 1.4; padding: 25px 0; border-top: 1px solid #ccd8d2; }
+.next-label { color: #1e7869; font-weight: 700; }

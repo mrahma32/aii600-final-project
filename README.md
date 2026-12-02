@@ -93,3 +93,5 @@ The hourly archive ends partway through 2025, so the last full year we test is 2
 - `.github/pull_request_template.md`. The form a pull request opens with.
 - `fig/`. Plots saved from the notebook, including `fig/layers.png`.
 - `data/README.md`. The source, the file names, and the commands that publish or download the data.
+
+For the December 2 slide update, ChatGPT/Codex helped Maheen add the penalty and winter-coverage charts, simplify the text, and improve visual emphasis. The model results are unchanged. Edit `presentation.qmd` and `presentation-reason.css`, then render with `quarto render presentation.qmd`; commit the source, CSS, and rendered HTML together. The charts show assumed penalty units and airport-temperature warnings, not measured dollars or campus ice prevention.

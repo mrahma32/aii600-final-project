@@ -1,5 +1,6 @@
 ---
-title: "Project title"
+title: "Should We Salt the Lots Before Tonight?"
+author: "Mohammed Rahman and Maheen Azad"
 format:
   revealjs:
     embed-resources: true
@@ -11,16 +12,34 @@ format:
 
 ## Action
 
-What should be done. Replace this sentence.
+At 4 p.m., salt if there is more than a 1-in-6 chance the overnight low at Dulles hits 28°F or below.
+
+If not, wait.
+
+We use 28°F, not 32°F, because we forecast Dulles air, not ice on a GMU lot. Pavement can freeze while the airport is still a little above 32°F. The extra 4°F is a guess at how much colder the lot is than the airport.
+
+We do not have GMU dollar costs. Extra salt is 1, just the unit. A miss is 5 by assumption: five times worse than wasting salt. That is why the cutoff is 1 in 6.
 
 ## Reason
 
-Why, in the decision maker's units. The held-out score in `analysis.ipynb` has to agree with this slide.
+This table is what happened after the 4 p.m. rule. On 1,093 nights, 2022 through 2024, Dulles actually hit 28°F 104 times. A miss: it froze, and we did not salt at 4 p.m.
+
+| | Wait for ice | 4 p.m. forecast |
+|---|---:|---:|
+| Froze, and we didn't salt | 104 | 10 |
+| Stayed warm, and we salted | 0 | 153 |
+| Cost | 520 | 203 |
+
+A miss costs 5. Extra salt costs 1. Wait is 104 × 5 = 520. Forecast is 10 × 5 + 153 = 203. Lower cost wins. 203 beating 520 means the forecast winter was less bad. It avoided 94 nights of ice on the lots, and under this scoring that was worth more than the 153 extra salt nights.
 
 ## Risk
 
-The main risk of the action: a probability or a cost, not the held-out score.
+From November through March we called a temperature range "90% sure," and the real overnight low landed in it only 80% of the time. One winter night in five is outside that range. That is the season this call actually happens. If we are too sure, we can skip 4 p.m. on a night that still ices the lots before morning.
+
+The forecast is Dulles airport air, not a GMU parking lot. Those are not the same thing. At night a lot can get colder than the airport thermometer, so Dulles can still be 31°F while a Fairfax lot is already freezing. We moved the line to 28°F to allow for that. The 4°F is a guess at how much colder the lot is than the airport. We never measured ice on campus, so we could be salting too late, or too often.
 
 ## Value
 
-What it is worth to be less wrong, in the units of the loss.
+The crew goes from 104 nights it froze and they didn't salt, down to 10. That is worth salting 153 extra warm nights if a miss really costs five times as much as extra salt.
+
+If GMU says a miss is cheaper than that, salt less often. If we had a sensor on a lot, we could stop guessing the 4°F.

@@ -22,7 +22,7 @@ format:
     progress: false
     navigation-mode: linear
     title-slide-attributes:
-      data-background-color: "#153d35"
+      data-background-color: "#000000"
 ---
 
 ## Action
@@ -127,6 +127,5 @@ The remaining score is two hundred three units: ten missed nights times five, pl
 
 This simplified regret score assigns zero to correct actions. It omits the cost of correct treatment and does not establish a full operating budget. The 203-unit ceiling applies only to the stated test sample and assumed loss. We have no measured dollar equivalent.
 
-Source: analysis.ipynb, the decision-loss formula and value-of-perfect-information explanation; fig/decision_scores.csv. AI disclosure: ChatGPT/Codex helped prepare the analysis, slide wording, and Quarto presentation. Team members are responsible for reviewing and explaining the work.
+Source: analysis.ipynb, the decision-loss formula and value-of-perfect-information explanation; fig/decision_scores.csv. Design reference: the user-provided Google Slides deck, https://docs.google.com/presentation/d/1U37oT40_IABRRAJNMrAqbZ8kuRts2DJEHj-iC7bbGqk/edit . We adapted its black background, white headings, blue light, and thin dividers to the required five-slide structure. The blue-glow background is AI-generated decoration. Asset and exact prompt: presentation-assets/README.md. AI disclosure: ChatGPT/Codex helped prepare the analysis, slide wording, Quarto presentation, and visual styling. Team members are responsible for reviewing and explaining the work.
 :::
-

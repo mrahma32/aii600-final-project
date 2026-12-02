@@ -5,6 +5,7 @@ format:
   revealjs:
     embed-resources: true
     self-contained-math: true
+    css: presentation-reason.css
     slide-number: true
     width: 1280
     height: 720
@@ -12,34 +13,99 @@ format:
 
 ## Action
 
-At 4 p.m., salt if there is more than a 1-in-6 chance the overnight low at Dulles hits 28°F or below.
+<div class="visual-lead">A 4 p.m. decision for tonight</div>
 
-If not, wait.
+<div class="action-numbers">
+<div><div class="focus-number">28°F</div><div class="number-label">Overnight Dulles warning cutoff</div></div>
+<div><div class="focus-number">&gt;16.7%</div><div class="number-label">Predicted warning chance<br>Exact threshold: greater than 1 in 6</div></div>
+</div>
 
-We use 28°F, not 32°F, because we forecast Dulles air, not ice on a GMU lot. Pavement can freeze while the airport is still a little above 32°F. The extra 4°F is a guess at how much colder the lot is than the airport.
+<div class="action-decision">Salt when the chance of reaching the cutoff exceeds the threshold. <strong>Otherwise, wait.</strong></div>
 
-We do not have GMU dollar costs. Extra salt is 1, just the unit. A miss is 5 by assumption: five times worse than wasting salt. That is why the cutoff is 1 in 6.
+<div class="action-assumptions">
+<p><strong>Assumed temperature margin:</strong> 4°F below 32°F. The campus-to-airport difference is unmeasured.</p>
+<p><strong>Assumed error costs:</strong> missed warning = 5 units; unnecessary salt = 1 unit. Threshold: 1 ÷ (5 + 1).</p>
+</div>
+
+::: {.notes}
+At four p.m. the crew chooses whether to salt before tonight or wait. We forecast the minimum of hourly Dulles temperatures from six p.m. through eight a.m., using completed earlier nights. Our working example uses a twenty-eight-degree cutoff, four degrees below freezing, following the professor's requested convention. That margin is an assumption, not a measured airport-to-campus correction. Pavement being colder than air alone does not prove the direction or size of the difference between locations. Paired readings would help check it.
+
+We do not have GMU dollar costs. We count unnecessary salting as one unit and a missed warning night as five. The professor's rule is to act when the warning chance exceeds Cw divided by Cm plus Cw. With five and one, the threshold is one-sixth, or about sixteen-point-seven percent. At exactly the threshold, the two actions have the same expected cost.
+:::
 
 ## Reason
 
-This table is what happened after the 4 p.m. rule. On 1,093 nights, 2022 through 2024, Dulles actually hit 28°F 104 times. A miss: it froze, and we did not salt at 4 p.m.
+<div class="reason-intro">1,093 test nights, 2022–2024. Dulles reached 28°F or below on 104 nights.</div>
 
-| | Wait for ice | 4 p.m. forecast |
-|---|---:|---:|
-| Froze, and we didn't salt | 104 | 10 |
-| Stayed warm, and we salted | 0 | 153 |
-| Cost | 520 | 203 |
+<div class="reason-evidence">
+<div class="reason-graph"><h3>Lower penalty is better</h3><svg class="penalty-chart" viewBox="0 0 680 310" role="img" aria-labelledby="penalty-title penalty-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="penalty-title">Lower penalty is better: waiting 520, forecast 203</title>
+<desc id="penalty-desc">Same 1,093 test nights, cutoff 28 degrees Fahrenheit, missed-night cost five times unnecessary salting.</desc>
+<g stroke="#e1e5e9" stroke-width="1"><path d="M200 55V248 M340 55V248 M480 55V248 M620 55V248"/></g>
+<g fill="#4f5963" font-family="Arial, sans-serif" font-size="22"><text x="200" y="285" text-anchor="middle">0</text><text x="340" y="285" text-anchor="middle">200</text><text x="480" y="285" text-anchor="middle">400</text><text x="620" y="285" text-anchor="middle">600</text><text x="200" y="32">Penalty units</text></g>
+<g font-family="Arial, sans-serif" font-size="25" fill="#25313a"><text x="5" y="108">Wait for ice</text><text x="5" y="213">4 p.m. forecast</text></g>
+<rect x="200" y="70" width="364.0" height="60" fill="#7a848e"/>
+<rect x="200" y="175" width="142.1" height="60" fill="#1e7869"/>
+<g font-family="Arial, sans-serif" font-size="34" font-weight="bold"><text x="574" y="111" fill="#4c5660">520</text><text x="352" y="216" fill="#1e7869">203</text></g>
+</svg></div>
+<div class="reason-counts"><h3>The tradeoff</h3>
+<table><thead><tr><th></th><th>Wait</th><th>Forecast</th></tr></thead><tbody>
+<tr><td>Missed warning nights</td><td>104</td><td>10</td></tr>
+<tr><td>Nights salted for nothing</td><td>0</td><td>153</td></tr>
+</tbody></table>
+</div></div>
 
-A miss costs 5. Extra salt costs 1. Wait is 104 × 5 = 520. Forecast is 10 × 5 + 153 = 203. Lower cost wins. 203 beating 520 means the forecast winter was less bad. It avoided 94 nights of ice on the lots, and under this scoring that was worth more than the 153 extra salt nights.
+<div class="reason-formula">Penalty = <strong>5 × missed warning nights + nights salted for nothing</strong></div>
+
+<div class="reason-takeaway"><strong>94 fewer missed Dulles temperature-warning nights.</strong> The table shows the extra salting needed.</div>
+
+<div class="reason-source">28°F cutoff; assumed 5:1 cost ratio. Units are penalties, not dollars. Campus ice was unmeasured. Source: fig/decision_scores.csv.</div>
+
+::: {.notes}
+Waiting: 104 × 5 = 520 penalty units. Forecast: 10 × 5 + 153 = 203 penalty units. Both rules use the same 1,093 test nights and assumed costs. A warning night means the hourly-sampled overnight low at Dulles is at or below 28°F. These are airport temperature warnings, not observed icy campus lots. We can say the forecast misses 94 fewer warning nights. We cannot say it prevented 94 nights of ice on campus. ChatGPT/Codex helped add the graph and correct that wording.
+:::
 
 ## Risk
 
-From November through March we called a temperature range "90% sure," and the real overnight low landed in it only 80% of the time. One winter night in five is outside that range. That is the season this call actually happens. If we are too sure, we can skip 4 p.m. on a night that still ices the lots before morning.
+<div class="visual-lead">The model is too confident during cold weather.</div>
 
-The forecast is Dulles airport air, not a GMU parking lot. Those are not the same thing. At night a lot can get colder than the airport thermometer, so Dulles can still be 31°F while a Fairfax lot is already freezing. We moved the line to 28°F to allow for that. The 4°F is a guess at how much colder the lot is than the airport. We never measured ice on campus, so we could be salting too late, or too often.
+<div class="risk-visual">
+<svg viewBox="0 0 720 275" class="coverage-chart" role="img" aria-labelledby="coverage-title coverage-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="coverage-title">Winter temperature interval coverage: 90% intended, about 80% observed</title>
+<desc id="coverage-desc">In November through March test nights, the nominal 90% prediction interval covered 80.4% of overnight lows.</desc>
+<g font-family="Arial, sans-serif" font-size="25" fill="#25313a"><text x="0" y="77">Intended</text><text x="0" y="168">Observed</text></g>
+<g stroke="#e2e7e5" stroke-width="1"><path d="M165 26V205 M375 26V205 M585 26V205"/></g>
+<rect x="165" y="40" width="378" height="56" fill="#7a848e"/>
+<rect x="165" y="130" width="337.68" height="56" fill="#1e7869"/>
+<g font-family="Arial, sans-serif" font-size="33" font-weight="bold"><text x="555" y="79" fill="#4c5660">90%</text><text x="515" y="170" fill="#1e7869">80%</text></g>
+<g font-family="Arial, sans-serif" font-size="21" fill="#56616a"><text x="165" y="240" text-anchor="middle">0%</text><text x="375" y="240" text-anchor="middle">50%</text><text x="585" y="240" text-anchor="middle">100%</text></g>
+</svg>
+<div class="risk-explanation"><strong>About 1 in 5</strong><br>winter nights fell outside the range meant to cover 90%.</div>
+</div>
+
+<div class="risk-limit"><strong>The campus margin is still unmeasured.</strong><br>Airport air is a stand-in for pavement conditions. We did not measure campus temperature, wetness, or ice.</div>
+
+<div class="small-source">November–March test nights. Observed coverage: 80.4%, rounded to 80% above. Source: analysis.ipynb and fig/result_summary.json.</div>
+
+::: {.notes}
+The uncertainty matters most during cold weather. From November through March, the model's prediction interval was intended to contain ninety percent of overnight lows. It actually contained about eighty percent, so the range was too narrow. It made the forecast look more certain than the test results supported. This does not mean twenty percent of forecasts caused ice or injuries; it is a temperature-interval coverage check.
+
+Our second limit is the measurement. Dulles air temperature is not a thermometer on a GMU parking lot. We never measured actual campus ice or checked the relationship between airport and pavement temperatures. The below-thirty-two margin follows the professor's requested scenario, but paired local readings could change its direction or size. Wetness and the effectiveness of salt also matter. We should explain those limits before anyone treats the forecast as an operational system.
+:::
 
 ## Value
 
-The crew goes from 104 nights it froze and they didn't salt, down to 10. That is worth salting 153 extra warm nights if a miss really costs five times as much as extra salt.
+<div class="visual-lead">Fewer missed warnings can outweigh extra salting.</div>
 
-If GMU says a miss is cheaper than that, salt less often. If we had a sensor on a lot, we could stop guessing the 4°F.
+<div class="value-result"><strong>104 to 10</strong> missed warning nights, with <strong>153</strong> unnecessary salt nights.<br>Penalty: <strong>520 to 203 units</strong>, assuming a miss costs five times as much.</div>
+
+<div class="value-next"><div class="next-label">Campus sensors</div><div>Check the assumed 4°F margin against pavement readings.</div></div>
+<div class="value-next"><div class="next-label">Actual GMU costs</div><div>Set a more realistic probability threshold. A cheaper miss means waiting for a higher chance before salting.</div></div>
+
+<div class="small-source">Illustrative 28°F cutoff and 5:1 cost ratio. Units are assumed penalties, not dollars. Campus ice was unmeasured.</div>
+
+::: {.notes}
+Under our assumed costs, reducing missed Dulles temperature-warning nights from one hundred four to ten outweighs one hundred fifty-three unnecessary salting nights. The score falls from five hundred twenty to two hundred three units. That is a comparison under a defined proxy and assumed cost ratio, not measured campus ice prevention or dollar savings.
+
+Campus pavement sensors would help us check the temperature margin instead of guessing it. Actual GMU costs would help set the action threshold. If a missed warning costs less relative to unnecessary salting, we require a higher probability before sending trucks. We would change the recommendation if local measurements, actual costs, or cold-weather errors show that our assumptions fail. ChatGPT/Codex helped shorten the slide text while retaining the assumptions, results, graph, and detailed speaking notes.
+:::

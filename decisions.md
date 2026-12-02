@@ -50,3 +50,10 @@ This file is the history of the project. Append an entry when a choice changes t
 - Why/evidence. Maheen asked for easier wording across this week's GitHub work so the team can follow and explain it.
 - Alternative. Rewrite the earlier decision entries. We kept them as the course's required history and added this explanation instead.
 - Revisit. Change any wording that the team finds confusing, while keeping the same meaning and clearly labeling assumptions. ChatGPT/Codex helped simplify the writing.
+
+## 2026-12-01: talk action is the 4 p.m. salt rule
+
+- Decision. For the three-minute talk, state one working rule: at 4 p.m., salt if $P(\text{Dulles overnight low}\le 28^\circ\mathrm{F})>1/6$, else stand down. That is the 4°F freeze margin and cost ratio 5 from the nine-case table. Held-out scores on the reason slide are wait-to-see-ice 520 versus forecast 203 (104 vs 10 missed nights; 0 vs 153 salted for nothing).
+- Why/evidence. The notebook already uses this pair as the illustrative scenario, and a three-minute talk can defend one action. The other eight cases stay in `fig/decision_scores.csv`. Seed 600 is unchanged.
+- Alternative. Leave the talk at “we tried nine cases” with no action, or pick 2°F or 6°F. Nine cases is not an action. The other margins are still unmeasured assumptions; 4°F is the middle case the notebook already highlights.
+- Revisit. Change the slides if GMU names a dollar ratio or campus sensors give a measured freeze margin.

@@ -59,7 +59,7 @@ Leave the data files out of git. A file you are allowed to republish goes on the
 
 R or Python. Use the language you can explain. AI assistants are allowed. On your fork, add one line to this README: what you used, and for what. You are responsible for everything on `main`, including the parts you did not write.
 
-Grok (xAI) helped draft `PROPOSAL.md` and the first `decisions.md` entry. mrahma32 will use Grok as the main assistant; mazadgmu may use ChatGPT. We are responsible for everything on `main`.
+Grok (xAI) helped draft `PROPOSAL.md`, the first `decisions.md` entry, the four-slide talk in `presentation.qmd`, and the 2026-12-01 `decisions.md` talk-action entry. mrahma32 will use Grok as the main assistant; mazadgmu may use ChatGPT. We are responsible for everything on `main`.
 
 ChatGPT/Codex helped Maheen write and run the Python notebook, check the NOAA files, make plots, compare the rules, and explain the choices and results, including simplifying this week's writing. We must check and understand the work before merging.
 
